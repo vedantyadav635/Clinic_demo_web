@@ -318,7 +318,7 @@ export function Shop({ category }: { category: string }) {
       <div className="marketBar">
         <b>{tr("Pharmacy")}</b>
         <span>
-          <MapPin size={18} /> {tr("Bengaluru")}
+          <MapPin size={18} /> {tr("Maharashtra")}
         </span>
         <div className="marketSearch">
           <select

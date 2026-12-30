@@ -72,6 +72,8 @@ export default function Flow({ book, id }: { book: boolean; id?: string }) {
     <div className="banner">
       {doc.name} · {doc.degree}
       <br />
+      <small>{tr("Sample doctor registration number")} · {doc.registrationNumber}</small>
+      <br />
       {tr(doc.dept)} · {money(doc.fee)}
       <br />
       {date} {slot} · {tr(type)}

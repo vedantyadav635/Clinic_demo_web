@@ -290,6 +290,7 @@ export function Planner({
         </p>
         <b>{tr("Qualifications")}</b>
         <p>{doc.degree}</p>
+        <small>{tr("Sample doctor registration number")} · {doc.registrationNumber}</small>
         <b>{tr("Consultations")}</b>
         <p>
           {tr("In person or video")}

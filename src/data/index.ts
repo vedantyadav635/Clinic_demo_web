@@ -13,6 +13,7 @@ export const nav = [
   "FAQ",
   "Privacy Policy",
   "Terms",
+  "Patient Rights & Grievances",
 ];
 export const paths = [
   "",
@@ -29,6 +30,7 @@ export const paths = [
   "faq",
   "privacy-policy",
   "terms",
+  "patient-rights-grievances",
 ].map((x) => "/" + x);
 export const doctors = [
   "General Medicine",
@@ -52,6 +54,7 @@ export const doctors = [
       "Dev Roy",
       "Isha Ravi",
     ][id],
+  registrationNumber: "DEMO-DR-00" + (id + 1),
   fee: id ? 600 : 300,
   degree: [
     "MBBS, MD",

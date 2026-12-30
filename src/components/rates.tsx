@@ -21,15 +21,30 @@ export function Rates({ preview = false, hospital = false, initial = "" }) {
   async function pdf() {
     const { jsPDF } = await import("jspdf");
     const doc = new jsPDF();
-    doc.setFontSize(12);
-    doc.text("Indicative demo rates", 15, 18);
+    // Let the browser shape Devanagari glyphs before embedding the table.
+    await document.fonts.ready;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1600;
+    canvas.height = 180 + rows.length * 80;
+    const ctx = canvas.getContext("2d")!;
+    ctx.fillStyle = "white";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#006579";
+    ctx.font = "bold 42px sans-serif";
+    ctx.fillText(tr("Indicative demonstration rates"), 20, 55);
+    function line(y: number, service: string, category: string, price: string) {
+      ctx.fillText(service, 20, y, 720);
+      ctx.fillText(category, 780, y, 560);
+      ctx.fillText(price, 1380, y, 200);
+    }
+    ctx.font = "bold 32px sans-serif";
+    line(135, tr("Service"), tr("Category"), tr("Price"));
+    ctx.font = "32px sans-serif";
+    ctx.fillStyle = "#162f35";
     rows.forEach((r, i) =>
-      doc.text(
-        r.name + "  /  " + r.category + "  /  INR " + r.price,
-        15,
-        32 + i * 12,
-      ),
+      line(215 + i * 80, tr(r.name), tr(r.category), money(r.price)),
     );
+    doc.addImage(canvas, "PNG", 10, 12, 190, 190 * canvas.height / canvas.width);
     doc.save("rates.pdf");
   }
   return (
@@ -78,7 +93,7 @@ export function Rates({ preview = false, hospital = false, initial = "" }) {
               <td>{tr(r.category)}</td>
               <td>{money(r.price)}</td>
               <td>
-                <a href={wa("Rate for " + r.name)}>{tr("Ask ↗")}</a>
+                <a href={wa(tr("Rate List") + " · " + tr(r.name))}>{tr("Ask ↗")}</a>
               </td>
             </tr>
           ))}
@@ -89,7 +104,7 @@ export function Rates({ preview = false, hospital = false, initial = "" }) {
         <Link href="/rate-list">{tr("View complete rate list →")}</Link>
       ) : (
         <div className="row flex-wrap">
-          <button onClick={pdf}>{tr("Download PDF")}</button>
+          <button disabled={!rows.length} onClick={pdf}>{tr("Download PDF")}</button>
           <button onClick={() => window.print()}>{tr("Print")}</button>
           <Link href="/book-consultation" className="btn">
             {tr("Book consultation")}

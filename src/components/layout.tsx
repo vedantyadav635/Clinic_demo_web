@@ -272,7 +272,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
                   {[
                     [1, 2, 3, 8, 4],
                     [5, 9],
-                    [7, 6, 11, 12, 13],
+                    [7, 6, 11, 12, 13, 14],
                   ][i].map((id) => (
                     <Link key={id} href={paths[id]}>
                       {tr(nav[id])}
@@ -308,7 +308,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             <div className="footerBrand">
               <Logo />
               <p>
-                {tr("Clinic visits, hospital services and pharmacy essentials in Bengaluru.")}
+                {tr("Clinic visits, hospital services and pharmacy essentials in Maharashtra.")}
               </p>
               <a className="footerChat" href={wa()}>
                 <Whats /> {tr("Chat on WhatsApp")}
@@ -361,7 +361,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
               <small>{tr("Demo only. No medical advice or emergency services.")}</small>
             </div>
             <div className="footerUtility">
-              {[7, 5, 9, 11, 12, 13].map((i) => (
+              {[7, 5, 9, 11, 12, 13, 14].map((i) => (
                 <Link key={i} href={paths[i]}>
                   {tr(nav[i])}
                 </Link>

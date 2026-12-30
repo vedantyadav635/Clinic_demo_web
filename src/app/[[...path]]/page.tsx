@@ -22,7 +22,7 @@ async function resolve({ params }: Props) {
 export async function generateMetadata(p: Props) {
   const title = (await resolve(p)).title,
     description =
-      "Explore demo consultations, hospital facilities and pharmacy products in Bengaluru.";
+      "Explore demo consultations, hospital facilities and pharmacy products in Maharashtra.";
   return { title, description, openGraph: { title, description } };
 }
 export default async function Page(p: Props) {

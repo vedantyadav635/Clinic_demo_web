@@ -375,9 +375,9 @@
     "मदद और जानकारी",
     "मदत आणि माहिती"
   ],
-  "Clinic visits, hospital services and pharmacy essentials in Bengaluru.": [
-    "बेंगलुरु में क्लिनिक, अस्पताल और फ़ार्मेसी सेवाएँ।",
-    "बेंगळुरूमध्ये दवाखाना, रुग्णालय आणि औषधालय सेवा."
+  "Clinic visits, hospital services and pharmacy essentials in Maharashtra.": [
+    "महाराष्ट्र में क्लिनिक, अस्पताल और फ़ार्मेसी सेवाएँ।",
+    "महाराष्ट्रमध्ये दवाखाना, रुग्णालय आणि औषधालय सेवा."
   ],
   "Healthcare": [
     "स्वास्थ्य सेवाएँ",
@@ -403,9 +403,9 @@
     "सोम – शनि, सुबह ८ से रात ८",
     "सोम – शनि, सकाळी ८ ते रात्री ८"
   ],
-  "Indiranagar, Bengaluru": [
-    "इंदिरानगर, बेंगलुरु",
-    "इंदिरानगर, बेंगळुरू"
+  "Maharashtra": [
+    "महाराष्ट्र",
+    "महाराष्ट्र"
   ],
   "Pharmacy orders": [
     "दवाइयों के ऑर्डर",
@@ -687,9 +687,9 @@
     "“क्लिनिक का समय और खाली स्लॉट एक साथ मिले।” — आशा",
     "“दवाखान्याच्या वेळा आणि उपलब्ध स्लॉट एकत्र दिसले.” — आशा"
   ],
-  "This is a fictional Bengaluru healthcare centre bringing outpatient consultations, hospital facilities and pharmacy shopping together.": [
-    "यह बेंगलुरु का एक काल्पनिक स्वास्थ्य केंद्र है जहाँ परामर्श, अस्पताल सेवाएँ और फ़ार्मेसी एक साथ हैं।",
-    "हे बेंगळुरूमधील काल्पनिक आरोग्य केंद्र आहे जिथे सल्ला, रुग्णालय सेवा आणि औषधालय एकत्र आहेत."
+  "This is a fictional Maharashtra healthcare centre bringing outpatient consultations, hospital facilities and pharmacy shopping together.": [
+    "यह महाराष्ट्र का एक काल्पनिक स्वास्थ्य केंद्र है जहाँ परामर्श, अस्पताल सेवाएँ और फ़ार्मेसी एक साथ हैं।",
+    "हे महाराष्ट्रमधील काल्पनिक आरोग्य केंद्र आहे जिथे सल्ला, रुग्णालय सेवा आणि औषधालय एकत्र आहेत."
   ],
   "The cart, saved items and anonymous booking references stay in browser storage until you clear site data. Use fictional details only. WhatsApp links open an external service with inquiry text, which can include selected products. Review before sending.": [
     "साइट डेटा मिटाने तक कार्ट, सहेजे गए उत्पाद और अनाम बुकिंग संदर्भ ब्राउज़र में रहते हैं। केवल काल्पनिक जानकारी दें। WhatsApp लिंक बाहरी सेवा में पूछताछ संदेश खोलते हैं जिसमें चुने उत्पाद हो सकते हैं। भेजने से पहले जाँचें।",
@@ -1198,10 +1198,6 @@
   "Reset filters": [
     "फ़िल्टर हटाएँ",
     "फिल्टर काढा"
-  ],
-  "Bengaluru": [
-    "बेंगलुरु",
-    "बेंगळुरू"
   ],
   "All categories": [
     "सभी श्रेणियाँ",
@@ -1730,5 +1726,45 @@
   "masks": [
     "मास्क",
     "मास्क"
+  ],
+  "Patient Rights & Grievances": [
+    "रोगी अधिकार और शिकायतें",
+    "रुग्णांचे हक्क आणि तक्रारी"
+  ],
+  "Sample registration certificate number": [
+    "नमूना पंजीकरण प्रमाणपत्र क्रमांक",
+    "नमुना नोंदणी प्रमाणपत्र क्रमांक"
+  ],
+  "Sample doctor registration number": [
+    "डॉक्टर का पंजीकरण क्रमांक (नमूना)",
+    "डॉक्टरांचा नोंदणी क्रमांक (नमुना)"
+  ],
+  "Your care and choices": [
+    "आपकी देखभाल और विकल्प",
+    "तुमची काळजी आणि पर्याय"
+  ],
+  "Expect respectful care and privacy. Ask for an explanation of your options, risks and costs in your language before you consent.": [
+    "सम्मान और गोपनीयता के साथ देखभाल की अपेक्षा रखें। सहमति देने से पहले अपनी भाषा में विकल्प, जोखिम और खर्च समझाने को कहें।",
+    "आदराने सेवा आणि गोपनीयतेची अपेक्षा ठेवा. संमती देण्यापूर्वी पर्याय, जोखीम आणि खर्च तुमच्या भाषेत समजावून सांगण्यास सांगा."
+  ],
+  "You can ask for a second opinion, copies of your records and an itemised bill.": [
+    "आप दूसरे डॉक्टर की राय, अपने रिकॉर्ड की प्रतियाँ और विस्तृत बिल माँग सकते हैं।",
+    "तुम्ही दुसऱ्या डॉक्टरांचे मत, तुमच्या नोंदींच्या प्रती आणि तपशीलवार बिल मागू शकता."
+  ],
+  "How to raise a concern": [
+    "शिकायत कैसे करें",
+    "तक्रार कशी करावी"
+  ],
+  "Contact the hospital reception or grievance officer. Describe what happened, when and where, and what would resolve it.": [
+    "अस्पताल के स्वागत कक्ष या शिकायत अधिकारी से संपर्क करें। क्या, कब और कहाँ हुआ और आप क्या समाधान चाहते हैं, बताएँ।",
+    "रुग्णालयाच्या स्वागत कक्षाशी किंवा तक्रार निवारण अधिकाऱ्याशी संपर्क साधा. काय, कधी आणि कुठे घडले व कोणता उपाय अपेक्षित आहे ते सांगा."
+  ],
+  "Ask for a reference number and a reply date. If the issue remains unresolved, share your reference with the hospital administrator and request a review.": [
+    "संदर्भ क्रमांक और उत्तर की तारीख माँगें। समाधान न मिलने पर अस्पताल प्रशासक को क्रमांक देकर समीक्षा का अनुरोध करें।",
+    "संदर्भ क्रमांक आणि उत्तराची तारीख मागा. तक्रार सुटली नाही तर रुग्णालय प्रशासकांना क्रमांक देऊन पुनर्विचाराची विनंती करा."
+  ],
+  "This demo cannot receive complaints. Do not share personal or medical information here.": [
+    "इस डेमो में शिकायत दर्ज नहीं होती। यहाँ निजी या चिकित्सा जानकारी साझा न करें।",
+    "या डेमोमध्ये तक्रार नोंदवता येत नाही. येथे वैयक्तिक किंवा वैद्यकीय माहिती देऊ नका."
   ]
 }

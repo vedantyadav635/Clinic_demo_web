@@ -243,6 +243,7 @@ function Doctors() {
                 alt={d.name}
               />
               <h3>{d.name}</h3>
+              <small>{tr("Sample doctor registration number")} · {d.registrationNumber}</small>
               <b>
                 {tr(d.dept)} <span className="visitFee">· {money(d.fee)}</span>
               </b>
@@ -570,13 +571,25 @@ export default function Content({
       ) : page === "about" ? (
         <>
           <p>
-            {tr("This is a fictional Bengaluru healthcare centre bringing outpatient consultations, hospital facilities and pharmacy shopping together.")}
+            {tr("This is a fictional Maharashtra healthcare centre bringing outpatient consultations, hospital facilities and pharmacy shopping together.")}
           </p>
           <Services />
           <Benefits />
           <Stories />
           <Contact />
+          <p>{tr("Sample registration certificate number")} · {site.registrationCertificate}</p>
+          <Link href="/patient-rights-grievances">{tr("Patient Rights & Grievances")}</Link>
         </>
+      ) : page === "patient-rights-grievances" ? (
+        <article className="card stack">
+          <h2>{tr("Your care and choices")}</h2>
+          <p>{tr("Expect respectful care and privacy. Ask for an explanation of your options, risks and costs in your language before you consent.")}</p>
+          <p>{tr("You can ask for a second opinion, copies of your records and an itemised bill.")}</p>
+          <h2>{tr("How to raise a concern")}</h2>
+          <p>{tr("Contact the hospital reception or grievance officer. Describe what happened, when and where, and what would resolve it.")}</p>
+          <p>{tr("Ask for a reference number and a reply date. If the issue remains unresolved, share your reference with the hospital administrator and request a review.")}</p>
+          <strong>{tr("This demo cannot receive complaints. Do not share personal or medical information here.")}</strong>
+        </article>
       ) : page === "privacy-policy" ? (
         <p>
           {tr("The cart, saved items and anonymous booking references stay in browser storage until you clear site data. Use fictional details only. WhatsApp links open an external service with inquiry text, which can include selected products. Review before sending.")}
