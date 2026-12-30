@@ -1,0 +1,1164 @@
+html:has(.market) {
+  background: #e9ecee;
+}
+html:has(.workspace) {
+  background: #e8eaf0;
+}
+html:has(.servicesPage) {
+  background: #edfcf8;
+}
+body:has(.market),
+body:has(.workspace),
+body:has(.servicesPage) {
+  margin: 1.3vw auto;
+  box-shadow: 0 12px 35px #1232;
+}
+body:has(.workspace) {
+  width: 97%;
+  padding: 10px;
+  border-radius: 20px;
+}
+header:is(
+    [data-page="store"],
+    [data-page="clinic"],
+    [data-page="hospital"],
+    [data-page="doctors"],
+    [data-page="book-consultation"]
+  )
+  > .row {
+  height: 70px;
+  width: 96%;
+}
+.market,
+.servicesPage,
+.workspace {
+  width: 100%;
+  padding-top: 14px;
+}
+header[data-page="store"],
+.marketBar,
+.marketHero {
+  background: #003e36;
+  color: white;
+}
+header[data-page="store"] :is(a, button) {
+  color: white;
+}
+header[data-page="store"] .btn,
+.marketHero button,
+.promos span,
+.spotlight .btn {
+  background: #f1c95f;
+  color: #07372f;
+  border: 0;
+}
+header[data-page="store"] .btn {
+  color: #07372f;
+}
+.market:has(.marketBar) {
+  padding-top: 0;
+}
+.market {
+  --t: #003e36;
+  color: var(--t);
+}
+.marketBar,
+.marketSearch,
+.marketBar span,
+.marketNav,
+.marketHero,
+.marketHero button,
+.marketTiles,
+.catalogTools,
+.brandRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.marketBar {
+  padding: 10px 3% 22px;
+  justify-content: space-between;
+  border-radius: 0 0 22px 22px;
+}
+.marketBar b {
+  font-size: 20px;
+  letter-spacing: -0.04em;
+}
+.marketBar span {
+  font-size: 13px;
+  gap: 6px;
+}
+.marketBar > button {
+  color: white;
+  border: 1px solid #fff8;
+  border-radius: 100%;
+  padding: 10px;
+}
+.marketSearch {
+  background: white;
+  color: var(--t);
+  border-radius: 40px;
+  padding: 0 18px;
+  flex: 1;
+  max-width: 760px;
+  gap: 6px;
+}
+.marketSearch input[type="search"],
+.marketSearch select {
+  border: 0;
+  font-size: 14px;
+  min-width: 0;
+}
+.marketSearch select {
+  max-width: 150px;
+  border-radius: 0;
+  padding: 4px;
+  border-right: 1px solid #ddd;
+}
+.marketNav,
+.marketTiles {
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 15px 0;
+}
+.marketNav button,
+.brandRow button {
+  white-space: nowrap;
+  background: #f4f6f5;
+  border-radius: 30px;
+  padding: 10px 20px;
+  font-size: 13px;
+}
+.marketNav button:hover,
+.brandRow button:hover {
+  background: #dfede7;
+}
+.marketHero {
+  border-radius: 28px;
+  overflow: hidden;
+  justify-content: space-between;
+  padding: 0 4%;
+  margin-bottom: 6px;
+}
+.marketHero > div {
+  padding: 5% 0;
+}
+.marketHero h1 {
+  font-size: clamp(36px, 4.6vw, 75px);
+  line-height: 1.08;
+  margin: 0;
+  font-weight: 740;
+}
+.marketHero p {
+  color: #f0fcf9;
+  max-width: 25em;
+  font-size: clamp(14px, 1.18vw, 18px);
+}
+.marketHero img {
+  width: 45%;
+  align-self: end;
+  max-height: 540px;
+  object-fit: contain;
+  object-position: bottom;
+}
+.marketHero button,
+.promos span {
+  padding: 12px 32px;
+  border-radius: 32px;
+}
+.marketTiles button {
+  flex: 0 0 calc((100% - 70px) / 6);
+  font-size: 16px;
+}
+.marketTiles span,
+.market .products article > a:first-of-type:has(img) {
+  display: block;
+  background: #f6f6f5;
+  border-radius: 18px;
+  margin-bottom: 10px;
+}
+.marketTiles img,
+.market .products img {
+  mix-blend-mode: multiply;
+  width: 100%;
+  height: clamp(115px, 12vw, 185px);
+  padding: 14%;
+  object-fit: contain;
+  margin: 0;
+}
+#catalog,
+#schedule,
+#profile {
+  scroll-margin-top: 95px;
+}
+.catalogTools {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.catalogTools h2 {
+  margin: 0;
+}
+.catalogTools .row {
+  font-size: 14px;
+}
+.catalogTools .chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.market .products:not(.list) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 32px;
+}
+.market .products article {
+  border: 0;
+}
+.market .products:not(.list) article {
+  padding: 0 0 12px;
+  gap: 5px;
+}
+.market .products article > a:first-of-type:has(img) {
+  background: transparent;
+  position: relative;
+  z-index: 0;
+}
+.market .products article > a:first-of-type:has(img):before {
+  content: "";
+  position: absolute;
+  inset: 0 0 38px;
+  background: #f6f6f5;
+  border-radius: 18px;
+  z-index: -1;
+}
+.market .products img {
+  height: clamp(155px, 19vw, 300px);
+  padding: 42px 16% 20px;
+  margin-bottom: 12px;
+}
+.market article > .absolute {
+  z-index: 1;
+  background: white;
+  padding: 7px;
+  border-radius: 50%;
+}
+.market article svg {
+  width: 18px;
+  height: 18px;
+}
+.market article .btn {
+  align-self: start;
+  background: white;
+  color: var(--t);
+  padding: 8px 16px;
+}
+.market article .btn:hover {
+  background: var(--t);
+  color: white;
+}
+.market article em {
+  background: #ffded1;
+  padding: 3px 8px;
+  border-radius: 20px;
+}
+.market article strong {
+  font-size: 18px;
+}
+.promos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 56px 0;
+}
+.promos a {
+  background: #edf9ae;
+  border-radius: 18px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: space-between;
+}
+.promos a:nth-child(2) {
+  background: #ffdfa8;
+}
+.promos a:last-child {
+  background: #c8f2fb;
+}
+.promos img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 46%;
+  max-height: 96%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.promos h3 {
+  width: 54%;
+  position: relative;
+  z-index: 1;
+}
+.promos span {
+  font-size: 13px;
+  padding: 8px 14px;
+  z-index: 1;
+}
+.brandRow {
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 54px;
+}
+.brandRow h2 {
+  width: 100%;
+  text-align: center;
+}
+.spotlight > img {
+  height: 300px;
+  margin: auto;
+}
+header:is([data-page="clinic"], [data-page="hospital"]) {
+  background: #e4faf5;
+  border-radius: 32px;
+}
+header:is([data-page="clinic"], [data-page="hospital"]) .btn {
+  background: transparent;
+  border: 1px solid #143e38;
+  color: #143e38;
+  border-radius: 32px;
+}
+.workspace {
+  --t: #5854e8;
+}
+header:is([data-page="doctors"], [data-page="book-consultation"]) {
+  background: white;
+  --t: #5854e8;
+}
+.planner {
+  display: grid;
+  grid-template-columns: 58px minmax(260px, 22%) minmax(0, 1fr) minmax(
+      230px,
+      21%
+    );
+  gap: 14px;
+  background: #f7f8fa;
+  border-radius: 16px;
+  padding: 12px 12px 12px 0;
+  color: #181a25;
+  font-size: 14px;
+  align-items: start;
+}
+.planner h1,
+.planner h2,
+.planner h3 {
+  font-size: 20px;
+  font-weight: 650;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+.rail,
+.profile,
+.schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.rail {
+  background: #242736;
+  align-self: stretch;
+  border-radius: 12px;
+  align-items: center;
+  padding: 14px 0;
+}
+.rail a {
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+}
+.rail a:hover,
+.rail a:nth-child(3) {
+  background: #6360f0;
+}
+.schedule,
+.profile,
+.planner article {
+  background: white;
+  border: 1px solid #e8e9ef;
+  border-radius: 16px;
+  padding: 17px;
+}
+.planner button,
+.docActions a,
+.find select,
+.find input[type="search"],
+.schedule input[type="date"] {
+  background: white;
+  border-radius: 8px;
+  color: inherit;
+  border: 1px solid #dedfe7;
+  font-size: 13px;
+  padding: 9px;
+  text-align: center;
+}
+.planner .primary,
+.planner [aria-pressed="true"] {
+  background: var(--t);
+  border-color: var(--t);
+  color: white;
+}
+.month,
+.docRow,
+.docActions,
+.find,
+.profile b,
+.planner small {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.month b,
+.find h2 {
+  margin-right: auto;
+}
+.month button {
+  padding: 4px;
+}
+.month svg {
+  width: 18px;
+  height: 18px;
+}
+.dates,
+.times,
+.doctorsGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  text-align: center;
+}
+.dates span {
+  font-size: 12px;
+  color: #687181;
+}
+.dates button {
+  padding: 7px 0;
+  border: 0;
+  background: #f6f7fa;
+}
+.dates :nth-child(7n + 1) {
+  color: #dd305b;
+}
+.times,
+.doctorsGrid {
+  grid-template-columns: 1fr 1fr;
+}
+.doctorsGrid {
+  gap: 12px;
+  text-align: left;
+}
+.planner article {
+  padding: 10px;
+  min-width: 0;
+}
+.planner article.chosen {
+  border-color: #8582ed;
+}
+.docRow img {
+  width: 32%;
+  height: 100px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: center top;
+}
+.docRow b {
+  font-size: 15px;
+}
+.planner small {
+  font-size: 12px;
+  margin-top: 6px;
+}
+.planner small svg,
+.profile b svg {
+  width: 16px;
+  height: 16px;
+  color: #6664d9;
+}
+.docActions {
+  margin-top: 12px;
+  gap: 5px;
+}
+.docActions button {
+  flex: 1;
+  padding: 8px 2px;
+  font-size: 12px;
+}
+.find {
+  margin: 6px 0 16px;
+  flex-wrap: wrap;
+}
+.find label {
+  position: relative;
+  width: 38%;
+}
+.find input[type="search"] {
+  text-align: left;
+  padding-right: 28px;
+}
+.find svg {
+  position: absolute;
+  right: 8px;
+  top: 11px;
+  color: #808699;
+  pointer-events: none;
+}
+.find select {
+  width: 110px;
+}
+.profile img {
+  border-radius: 12px;
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  object-position: top;
+}
+.profile p {
+  font-size: 14px;
+  margin: -6px 0 0;
+}
+.profile hr {
+  border-color: #eee;
+}
+@media (max-width: 1200px) {
+  .planner {
+    grid-template-columns: 255px minmax(0, 1fr) 220px;
+    padding: 12px;
+  }
+  .rail {
+    display: none;
+  }
+  .doctorsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(205px, 100%), 1fr));
+  }
+  .docRow img {
+    height: 85px;
+  }
+}
+@media (max-width: 980px) {
+  .planner {
+    grid-template-columns: 270px minmax(0, 1fr);
+  }
+  .profile {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .directory {
+    grid-column: 2;
+    grid-row: span 2;
+  }
+  .marketTiles button {
+    flex-basis: 21%;
+  }
+  .marketBar span {
+    display: none;
+  }
+  .market .products:not(.list) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 720px) {
+  body:has(.workspace),
+  body:has(.market),
+  body:has(.servicesPage) {
+    width: 100%;
+    margin: 0;
+    padding: 7px;
+    border-radius: 0;
+  }
+  .planner,
+  .promos {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .planner {
+    padding: 8px;
+  }
+  .planner > * {
+    width: 100%;
+  }
+  .find label {
+    width: calc(100% - 122px);
+  }
+  .find h2 {
+    width: 100%;
+  }
+  .marketBar {
+    flex-wrap: wrap;
+    padding: 10px 14px;
+  }
+  .marketSearch {
+    order: 3;
+    flex-basis: 100%;
+    padding: 0 10px;
+  }
+  .marketSearch select {
+    max-width: 106px;
+    font-size: 12px;
+  }
+  .marketBar > button {
+    padding: 6px;
+  }
+  .marketHero {
+    flex-direction: column;
+    gap: 0;
+    text-align: center;
+  }
+  .marketHero > div {
+    padding: 26px 0 4px;
+  }
+  .marketHero h1 {
+    font-size: 38px;
+  }
+  .marketHero button {
+    margin: auto;
+  }
+  .marketHero img {
+    width: 75%;
+    align-self: center;
+  }
+  .marketTiles button {
+    flex-basis: 30%;
+    font-size: 13px;
+  }
+  .market .products:not(.list) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .market .products img {
+    padding: 48px 13% 12px;
+  }
+  .market .products article {
+    font-size: 13px;
+  }
+  .catalogTools .row {
+    gap: 8px;
+  }
+  .catalogTools .chip,
+  .catalogTools select {
+    padding: 7px;
+    font-size: 12px;
+  }
+  .market .products.list article {
+    padding: 38px 4px 0;
+  }
+}
+
+.jump {
+  display: none;
+}
+#directory {
+  scroll-margin-top: 85px;
+}
+@media (max-width: 720px) {
+  .listFirst .directory,
+  .profileFirst .profile {
+    order: -1;
+  }
+  .jump {
+    display: block;
+  }
+  .profile img {
+    max-width: 220px;
+    margin: auto;
+  }
+}
+
+#explore,
+#fees,
+#contact {
+  scroll-margin-top: 98px;
+}
+.contactPanel {
+  margin: 60px auto 0;
+  background: linear-gradient(125deg, #e0faf3, #eef9f9);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: clamp(22px, 3vw, 48px);
+  border-radius: 30px;
+}
+.contactPage .contactPanel {
+  margin-top: 20px;
+}
+.careCover,
+.careFeature {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #164b49;
+}
+.careCover img,
+.careFeature img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.careTag,
+.careButton,
+.careTile span,
+.departmentBar,
+.contactActions,
+.contactInfo > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.careTag {
+  background: #fffffff0;
+  padding: 8px 15px;
+  color: #085d51;
+  font-size: 13px;
+  border-radius: 40px;
+  font-weight: 600;
+  width: fit-content;
+}
+.contactChoices {
+  background: white;
+  padding: clamp(18px, 2vw, 32px);
+  border-radius: 20px;
+}
+.contactBody :is(h1, h2) {
+  margin: 0;
+  font-size: clamp(32px, 3.4vw, 54px);
+}
+.contactBody p,
+.careSection p {
+  margin: 10px 0 20px;
+  font-size: 15px;
+}
+.contactInfo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #ffffffcf;
+  padding: 20px;
+  border-radius: 18px;
+  gap: 20px;
+}
+.contactInfo > div {
+  font-size: 14px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.contactInfo svg,
+.careTile > svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: #e4f5f1;
+  color: #006c5a;
+  padding: 10px;
+  border-radius: 13px;
+}
+.contactChoices label {
+  display: block;
+  margin: 0 0 14px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.contactChoices select {
+  margin-top: 7px;
+  font-weight: 400;
+  border-radius: 13px;
+}
+.contactActions {
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.contactActions a {
+  flex: auto;
+  gap: 8px;
+}
+.contactChoices > small {
+  font-size: 12px;
+}
+body:has(.contactPanel) .footerContact {
+  display: none;
+}
+.careIntro {
+  display: grid;
+  grid-template-columns: 1.36fr 1fr 1fr;
+  grid-template-rows: clamp(300px, 40svh, 460px) auto;
+  gap: 14px;
+  color: white;
+}
+.careCover,
+.careFeature,
+.careTile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 2vw, 34px);
+  border-radius: 26px;
+}
+.careCover {
+  grid-row: span 2;
+}
+.careFeature {
+  grid-column: span 2;
+  justify-content: end;
+}
+.careFeature img {
+  object-position: center 21%;
+}
+.careCover img {
+  object-position: center 30%;
+}
+.careCover:before,
+.careFeature:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 26%, #002c2b80 53%, #00453ef7);
+}
+.careFeature:before {
+  background: linear-gradient(transparent 35%, #0c252aeb);
+}
+.careCover h1 {
+  margin: 0;
+  font-size: clamp(36px, 3.7vw, 60px);
+}
+.careCover p {
+  color: white;
+  font-size: 16px;
+  max-width: 34ch;
+}
+.careButton {
+  width: fit-content;
+  background: white;
+  color: #004a43;
+  padding: 12px 19px;
+  border-radius: 30px;
+  font-size: 14px;
+}
+.careFeature > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.careFeature h2 {
+  margin: 0;
+  font-size: clamp(26px, 2.5vw, 38px);
+}
+.careFeature .careButton {
+  background: #a0f7d9;
+}
+.careTile {
+  background: linear-gradient(135deg, #009d7d, #006352);
+  gap: 18px;
+  color: white;
+}
+.careTile.coral {
+  background: linear-gradient(135deg, #f04063, #bd1c42);
+}
+.careTile > svg {
+  background: #ffffff30;
+  color: white;
+}
+.careTile small {
+  color: white;
+  font-size: 13px;
+}
+.careTile h3 {
+  font-size: clamp(21px, 2vw, 30px);
+  margin: 5px 0 8px;
+}
+.careTile strong {
+  font-weight: 500;
+  font-size: 14px;
+}
+.careTile span {
+  border-top: 1px solid #ffffff60;
+  justify-content: space-between;
+  padding-top: 12px;
+  font-size: 14px;
+}
+.careTile span svg {
+  width: 18px;
+}
+.careSection {
+  margin: 52px auto;
+}
+.careSection h2 {
+  margin-bottom: 14px;
+}
+.departmentBar {
+  overflow: auto;
+  padding-bottom: 15px;
+}
+.departmentBar button {
+  white-space: nowrap;
+  border-radius: 24px;
+  padding: 11px 17px;
+  color: #164642;
+  background: #eef7f5;
+  font-size: 14px;
+}
+.departmentBar [aria-pressed="true"] {
+  background: #00695e;
+  color: white;
+}
+.facilityGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.facilityGrid button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  text-align: left;
+  background: #f0f8f7;
+  border-radius: 20px;
+  overflow: hidden;
+  color: var(--n);
+}
+.facilityGrid img {
+  width: 100%;
+  height: clamp(140px, 15vw, 240px);
+  object-fit: cover;
+  grid-column: span 2;
+  transition: transform 0.3s;
+}
+.facilityGrid button:hover img {
+  transform: scale(1.035);
+}
+.facilityGrid span {
+  padding: 18px;
+  font-size: 18px;
+}
+.facilityGrid svg {
+  background: white;
+  color: var(--t);
+  margin-right: 16px;
+  padding: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.servicesPage .rates {
+  padding: 24px;
+  background: #f3faf9;
+  border-radius: 20px;
+}
+.servicesPage .clinicDoctors .card > a:not(.btn) {
+  margin-top: auto;
+}
+@media (min-width: 761px) {
+  .clinicDoctors .tiles {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+  .clinicDoctors .card {
+    padding: 14px;
+    gap: 10px;
+  }
+  .clinicDoctors img {
+    aspect-ratio: 1.18;
+    object-fit: cover;
+    object-position: top;
+  }
+}
+@media (max-width: 1000px) {
+  .careIntro {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+  .careCover,
+  .careFeature {
+    grid-column: auto;
+    grid-row: auto;
+    min-height: 425px;
+  }
+  .careFeature img {
+    object-position: 42% center;
+  }
+  .contactPanel {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .contactInfo {
+    padding: 14px;
+    gap: 12px;
+  }
+  .contactInfo svg {
+    width: 32px;
+    height: 32px;
+    padding: 7px;
+  }
+  .contactInfo > div {
+    font-size: 13px;
+  }
+  .contactActions a {
+    padding-inline: 12px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 760px) {
+  .contactPanel {
+    display: grid;
+    gap: 15px;
+    padding: 12px;
+    border-radius: 22px;
+    margin-top: 32px;
+  }
+  .contactBody {
+    padding: 8px 3px 0;
+  }
+  .contactBody p {
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  .contactChoices {
+    background: transparent;
+    padding: 0 3px 5px;
+  }
+  .contactChoices > small {
+    text-align: center;
+  }
+  .contactActions a {
+    min-height: 46px;
+  }
+  .careIntro {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .careCover,
+  .careFeature {
+    grid-column: span 2;
+    min-height: 0;
+    height: clamp(355px, 52svh, 460px);
+    padding: 18px;
+  }
+  .careCover h1 {
+    font-size: 36px;
+  }
+  .careCover p {
+    font-size: 14px;
+    margin: 10px 0 16px;
+  }
+  .careCover:before {
+    background: linear-gradient(transparent 18%, #00302ca6 54%, #00453ef7);
+  }
+  .careFeature {
+    height: clamp(185px, 53vw, 270px);
+    padding: 14px;
+    grid-row: 3;
+  }
+  .careFeature img {
+    object-position: center 18%;
+  }
+  .careFeature h2 {
+    font-size: clamp(17px, 5vw, 24px);
+  }
+  .careFeature .careButton {
+    font-size: 12px;
+    padding: 10px 12px;
+    gap: 4px;
+  }
+  .careTile,
+  .careCover,
+  .careFeature {
+    border-radius: 18px;
+  }
+  .careTile {
+    padding: 14px;
+    gap: 10px;
+  }
+  .careTile h3 {
+    font-size: clamp(16px, 4.4vw, 22px);
+  }
+  .careTile strong,
+  .careTile small,
+  .careTile span {
+    font-size: 12px;
+  }
+  .careTile > svg {
+    height: 32px;
+    width: 32px;
+    padding: 7px;
+  }
+  .careTile span {
+    padding-top: 6px;
+    gap: 4px;
+  }
+  .careSection {
+    margin: 32px auto;
+  }
+  .facilityGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .facilityGrid button {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    align-items: start;
+    border-radius: 15px;
+  }
+  .facilityGrid img {
+    height: auto;
+    aspect-ratio: 1.32;
+  }
+  .facilityGrid svg {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    margin: 0;
+    width: 28px;
+    height: 28px;
+    padding: 5px;
+  }
+  .facilityGrid span {
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .facilityGrid small {
+    margin-top: 4px;
+    font-size: 12px;
+  }
+  .servicesPage .rates {
+    padding: 0;
+    background: none;
+  }
+}
+@media (max-width: 530px) {
+  .contactInfo {
+    grid-template-columns: 1fr;
+  }
+  .contactActions {
+    display: grid;
+  }
+  .contactChoices select {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .careTag {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .careCover img {
+    object-position: center 18%;
+  }
+}
