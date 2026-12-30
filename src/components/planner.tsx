@@ -1,3 +1,4 @@
+import { useLanguage, useTranslation } from "./language";
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
@@ -39,6 +40,8 @@ export function Planner({
   time: (s: string) => void;
   proceed: () => void;
 }) {
+  const tr = useTranslation();
+  const { language } = useLanguage();
   const ready = useSyncExternalStore(
     subscribe,
     () => true,
@@ -54,7 +57,7 @@ export function Planner({
   const available = doctors.filter(
     (d) =>
       (!dept || d.dept === dept) &&
-      (d.name + " " + d.dept).toLowerCase().includes(query.toLowerCase()),
+      (d.name + " " + d.dept+" "+tr(d.dept)).toLowerCase().includes(query.toLowerCase()),
   );
   function focus(id: string) {
     if (window.innerWidth < 981)
@@ -94,7 +97,7 @@ export function Planner({
                 ]
               }
               title={
-                ["Home", "Doctors", "Book consultation", "Rates", "Store"][i]
+                tr(["Home", "Doctors", "Book consultation", "Rates", "Store"][i])
               }
             >
               <Icon size={21} />
@@ -103,21 +106,21 @@ export function Planner({
         )}
       </div>
       <div className="schedule" id="schedule">
-        <h1>Booking appointment</h1>
+        <h1>{tr("Booking appointment")}</h1>
         <a className="jump" href="#directory">
-          Choose a different doctor ↓
+          {tr("Choose a different doctor ↓")}
         </a>
         {ready && (
           <>
             <div className="month">
               <b>
-                {first.toLocaleDateString("en-IN", {
+                {first.toLocaleDateString(language + "-IN", {
                   month: "long",
                   year: "numeric",
                 })}
               </b>
               <button
-                aria-label="Previous month"
+                aria-label={tr("Previous month")}
                 disabled={
                   first <= new Date(now.getFullYear(), now.getMonth(), 1)
                 }
@@ -125,13 +128,13 @@ export function Planner({
               >
                 <ChevronLeft />
               </button>
-              <button aria-label="Next month" onClick={() => move(offset + 1)}>
+              <button aria-label={tr("Next month")} onClick={() => move(offset + 1)}>
                 <ChevronRight />
               </button>
             </div>
             <div className="dates">
               {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((s) => (
-                <span key={s}>{s}</span>
+                <span key={s}>{tr(s)}</span>
               ))}
               {Array.from({ length: first.getDay() }, (_, i) => (
                 <span key={i} />
@@ -154,7 +157,7 @@ export function Planner({
                   return (
                     <button
                       key={s}
-                      aria-label={s}
+                      aria-label={tr(s)}
                       aria-pressed={date === s}
                       disabled={s < today || !d.getDay()}
                       onClick={() => selectDate(s)}
@@ -167,16 +170,16 @@ export function Planner({
             </div>
             <input
               type="date"
-              aria-label="Appointment date"
+              aria-label={tr("Appointment date")}
               min={today}
               value={date}
               onChange={(e) => selectDate(e.target.value)}
             />
             <b>{doc.name}</b>
             <small>
-              {valid
+              {tr(valid
                 ? "Choose an available time"
-                : "Select a date from Monday to Saturday"}
+                : "Select a date from Monday to Saturday")}
             </small>
             <div className="times">
               {doc.slots.map((s) => (
@@ -186,23 +189,23 @@ export function Planner({
                   aria-pressed={slot === s}
                   onClick={() => time(s)}
                 >
-                  {s}
+                  {tr(s)}
                 </button>
               ))}
             </div>
             <button className="primary" disabled={!canBook} onClick={proceed}>
-              Continue
+              {tr("Continue")}
             </button>
           </>
         )}
-        <small>Demo calendar · Fictional doctors, fees and availability</small>
+        <small>{tr("Demo calendar · Fictional doctors, fees and availability")}</small>
       </div>
       <div className="directory" id="directory">
         <div className="find">
-          <h2>Doctor list</h2>
+          <h2>{tr("Doctor list")}</h2>
           <label>
             <input
-              placeholder="Search doctors"
+              placeholder={tr("Search doctors")}
               type="search"
               value={query}
               onChange={(e) => Q(e.target.value)}
@@ -210,13 +213,13 @@ export function Planner({
             <Search size={17} />
           </label>
           <select
-            aria-label="Filter department"
+            aria-label={tr("Filter department")}
             value={dept}
             onChange={(e) => D(e.target.value)}
           >
-            <option value="">Filter</option>
+            <option value="">{tr("Filter")}</option>
             {doctors.map((d) => (
-              <option key={d.id}>{d.dept}</option>
+              <option key={d.id} value={d.dept}>{tr(d.dept)}</option>
             ))}
           </select>
         </div>
@@ -229,17 +232,17 @@ export function Planner({
                   <b>{d.name}</b>
                   <small>
                     <Stethoscope />
-                    {d.dept}
+                    {tr(d.dept)}
                   </small>
                   <small>
                     <Tag />
-                    {money(d.fee)} / visit
+                    {money(d.fee)} {tr("/ visit")}
                   </small>
                 </div>
               </div>
               <div className="docActions">
                 <button className="primary" onClick={() => book(d)}>
-                  Book now
+                  {tr("Book now")}
                 </button>
                 <button
                   onClick={() => {
@@ -247,10 +250,10 @@ export function Planner({
                     focus("profile");
                   }}
                 >
-                  Details
+                  {tr("Details")}
                 </button>
                 <a
-                  aria-label={"Ask about " + d.name}
+                  aria-label={tr("Ask about") + " " + d.name}
                   href={wa("Visit with " + d.name)}
                 >
                   <MessageSquare size={17} />
@@ -266,37 +269,37 @@ export function Planner({
               D("");
             }}
           >
-            No matching doctors · Clear filters
+            {tr("No matching doctors · Clear filters")}
           </button>
         )}
       </div>
       <div className="profile" id="profile">
-        <h2>Doctor details</h2>
+        <h2>{tr("Doctor details")}</h2>
         <img src="/images/profile.svg" alt={doc.name} />
         <h3>{doc.name}</h3>
         <small>
           <Stethoscope />
-          {doc.dept} · {money(doc.fee)}
+          {tr(doc.dept)} · {money(doc.fee)}
         </small>
         <hr />
         <b>
-          <GraduationCap /> Experience
+          <GraduationCap /> {tr("Experience")}
         </b>
         <p>
-          {doc.years} years in {doc.dept.toLowerCase()}.
+          {doc.years} {tr("years in")} {tr(doc.dept.toLowerCase())}.
         </p>
-        <b>Qualifications</b>
+        <b>{tr("Qualifications")}</b>
         <p>{doc.degree}</p>
-        <b>Consultations</b>
+        <b>{tr("Consultations")}</b>
         <p>
-          In person or video
+          {tr("In person or video")}
           <br />
-          Mon – Sat · {doc.slots.join(" / ")}
+          {tr("Mon – Sat ·")} {doc.slots.join(" / ")}
         </p>
         <button className="primary" onClick={() => book(doc)}>
-          Book now
+          {tr("Book now")}
         </button>
-        <Link href={"/doctors/" + doc.id}>Profile link ↗</Link>
+        <Link href={"/doctors/" + doc.id}>{tr("Profile link ↗")}</Link>
       </div>
     </div>
   );

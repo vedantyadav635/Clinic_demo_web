@@ -1,8 +1,10 @@
+import { useTranslation } from "./language";
 import { useState } from "react";
 import Link from "next/link";
 import { rates, doctors } from "@/data";
 import { money, wa } from "@/config/site-config";
 export function Rates({ preview = false, hospital = false, initial = "" }) {
+  const tr = useTranslation();
   const [q, Q] = useState(initial),
     [dept, D] = useState(""),
     [cat, C] = useState("");
@@ -14,7 +16,7 @@ export function Rates({ preview = false, hospital = false, initial = "" }) {
         (r) =>
           (!cat || cat === r.category) &&
           (!dept || dept === r.dept) &&
-          r.name.toLowerCase().includes(q.toLowerCase()),
+          (r.name+" "+tr(r.name)).toLowerCase().includes(q.toLowerCase()),
       );
   async function pdf() {
     const { jsPDF } = await import("jspdf");
@@ -32,19 +34,19 @@ export function Rates({ preview = false, hospital = false, initial = "" }) {
   }
   return (
     <div className="stack rates">
-      <small>Indicative demonstration rates</small>
+      <small>{tr("Indicative demonstration rates")}</small>
       {!preview && (
         <>
           <input
             type="search"
-            placeholder="Search services"
+            placeholder={tr("Search services")}
             value={q}
             onChange={(e) => Q(e.target.value)}
           />
-          <select aria-label="Department" onChange={(e) => D(e.target.value)}>
-            <option value="">All departments</option>
+          <select aria-label={tr("Department")} onChange={(e) => D(e.target.value)}>
+            <option value="">{tr("All departments")}</option>
             {doctors.map((d) => (
-              <option key={d.id}>{d.dept}</option>
+              <option key={d.id} value={d.dept}>{tr(d.dept)}</option>
             ))}
           </select>
           <div className="row flex-wrap tabs">
@@ -54,7 +56,7 @@ export function Rates({ preview = false, hospital = false, initial = "" }) {
                 key={c}
                 onClick={() => C(c)}
               >
-                {c || "All"}
+                {tr(c || "All")}
               </button>
             ))}
           </div>
@@ -63,34 +65,34 @@ export function Rates({ preview = false, hospital = false, initial = "" }) {
       <table>
         <thead>
           <tr>
-            <th>Service</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Inquiry</th>
+            <th>{tr("Service")}</th>
+            <th>{tr("Category")}</th>
+            <th>{tr("Price")}</th>
+            <th>{tr("Inquiry")}</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.name}>
-              <td>{r.name}</td>
-              <td>{r.category}</td>
+              <td>{tr(r.name)}</td>
+              <td>{tr(r.category)}</td>
               <td>{money(r.price)}</td>
               <td>
-                <a href={wa("Rate for " + r.name)}>Ask ↗</a>
+                <a href={wa("Rate for " + r.name)}>{tr("Ask ↗")}</a>
               </td>
             </tr>
           ))}
         </tbody>
       </table>
-      {!rows.length && "No matching services"}
+      {!rows.length && tr("No matching services")}
       {preview ? (
-        <Link href="/rate-list">View complete rate list →</Link>
+        <Link href="/rate-list">{tr("View complete rate list →")}</Link>
       ) : (
         <div className="row flex-wrap">
-          <button onClick={pdf}>Download PDF</button>
-          <button onClick={() => window.print()}>Print</button>
+          <button onClick={pdf}>{tr("Download PDF")}</button>
+          <button onClick={() => window.print()}>{tr("Print")}</button>
           <Link href="/book-consultation" className="btn">
-            Book consultation
+            {tr("Book consultation")}
           </Link>
         </div>
       )}

@@ -1,3 +1,4 @@
+import { useTranslation } from "./language";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -71,14 +72,14 @@ const entries = [
 const clean = (s: string) =>
   s
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, " ")
+    .replace(/[^a-z0-9\u0900-\u097f]+/g, " ")
     .trim();
-function lookup(q: string) {
+function lookup(q: string, tr: (s:string)=>string) {
   const terms = q.split(" ");
   return entries
     .map((item) => {
       const title = clean(item.title);
-      const text = title + " " + clean(item.keywords);
+      const text = title + " " + clean(item.keywords+" "+tr(item.title)+" "+tr(item.info));
       const score =
         title === q
           ? 100
@@ -96,10 +97,11 @@ function lookup(q: string) {
     .map((r) => r.item);
 }
 export function SiteSearch({ close }: { close: () => void }) {
+  const tr = useTranslation();
   const [value, change] = useState(""),
     [limit, more] = useState(8);
   const q = clean(value);
-  const results = q ? lookup(q) : shortcuts.map((i) => pages[i]);
+  const results = q ? lookup(q,tr) : shortcuts.map((i) => pages[i]);
   function update(s: string) {
     change(s);
     more(8);
@@ -109,10 +111,10 @@ export function SiteSearch({ close }: { close: () => void }) {
       <div className="queryBox">
         <Search size={21} />
         <input
-          aria-label="Search site"
+          aria-label={tr("Search site")}
           type="search"
           enterKeyHint="search"
-          placeholder="Doctors, tests or products"
+          placeholder={tr("Doctors, tests or products")}
           value={value}
           onChange={(e) => update(e.target.value)}
           onKeyDown={(e) => {
@@ -132,7 +134,7 @@ export function SiteSearch({ close }: { close: () => void }) {
         />
         {value && (
           <button
-            aria-label="Clear search"
+            aria-label={tr("Clear search")}
             onClick={(e) => {
               update("");
               e.currentTarget.parentElement?.querySelector("input")?.focus();
@@ -143,9 +145,7 @@ export function SiteSearch({ close }: { close: () => void }) {
         )}
       </div>
       <small role="status">
-        {q
-          ? results.length + " result" + (results.length === 1 ? "" : "s")
-          : "Quick links"}
+        {q ? results.length + " " + tr(results.length === 1 ? "result" : "results") : tr("Quick links")}
       </small>
       <div className="matches" key={q}>
         {results
@@ -160,20 +160,20 @@ export function SiteSearch({ close }: { close: () => void }) {
                 </span>
               )}
               <div>
-                {title}
-                {q && <small>{info}</small>}
+                {tr(title)}
+                {q && <small>{tr(info)}</small>}
               </div>
               <ArrowUpRight size={17} />
             </Link>
           ))}
         {!results.length && (
           <p>
-            No matches found. Try a specialty, product name or test such as ECG.
+            {tr("No matches found. Try a specialty, product name or test such as ECG.")}
           </p>
         )}
         {limit < results.length && (
           <button className="chip" onClick={() => more(limit + 8)}>
-            Show more results
+            {tr("Show more results")}
           </button>
         )}
       </div>

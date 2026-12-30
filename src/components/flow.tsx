@@ -1,3 +1,4 @@
+import { useTranslation } from "./language";
 import { Planner } from "./planner";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -26,6 +27,7 @@ const schema = z.object({
 });
 type Fields = keyof z.infer<typeof schema>;
 export default function Flow({ book, id }: { book: boolean; id?: string }) {
+  const tr = useTranslation();
   const [step, next] = useState(book && id ? 2 : 0),
     [doc, set] = useState(doctors[Number(id)] || doctors[0]),
     [date, day] = useState(""),
@@ -70,18 +72,18 @@ export default function Flow({ book, id }: { book: boolean; id?: string }) {
     <div className="banner">
       {doc.name} · {doc.degree}
       <br />
-      {doc.dept} · {money(doc.fee)}
+      {tr(doc.dept)} · {money(doc.fee)}
       <br />
-      {date} {slot} · {type}
+      {date} {slot} · {tr(type)}
     </div>
   );
   if (ref)
     return (
       <div className="card stack">
-        <h1>Demo {book ? "appointment" : "order"} saved</h1>Reference {ref}
-        <p>No real booking, order or payment was processed.</p>
+        <h1>{tr("Demo")} {tr(book ? "appointment" : "order")} {tr("saved")}</h1>{tr("Reference")} {ref}
+        <p>{tr("No real booking, order or payment was processed.")}</p>
         {book && info}
-        <a href={wa(message)}>WhatsApp inquiry ↗</a>
+        <a href={wa(message)}>{tr("WhatsApp inquiry ↗")}</a>
       </div>
     );
   if (book && step < 3)
@@ -115,65 +117,65 @@ export default function Flow({ book, id }: { book: boolean; id?: string }) {
   return (
     <div className="card stack max-w-2xl mx-auto">
       <small>
-        DEMO ONLY · Use fictional details · Step {step + 1} of {steps.length}
+        {tr("DEMO ONLY · Use fictional details · Step")} {step + 1} {tr("of")} {steps.length}
       </small>
       <progress
         className="w-full accent-teal-700"
         value={step + 1}
         max={steps.length}
       />
-      <h1>{steps[step]}</h1>
+      <h1>{tr(steps[step])}</h1>
       {!book && step === 1 && (
         <select
-          aria-label="Delivery"
+          aria-label={tr("Delivery")}
           value={+pickup}
           onChange={(e) => {
             mode(!!+e.target.value);
             pay(+e.target.value ? "Pay at store" : "Cash on delivery");
           }}
         >
-          <option value="0">Home delivery</option>
-          <option value="1">Store pickup</option>
+          <option value="0">{tr("Home delivery")}</option>
+          <option value="1">{tr("Store pickup")}</option>
         </select>
       )}
       {fields.map((f) => (
         <label key={f}>
-          {f}
+          {tr(f)}
           <input
             {...register(f)}
             placeholder={
-              f === "Mobile"
+              tr(f === "Mobile"
                 ? "10-digit Indian number"
                 : f === "PIN"
                   ? "6 digits"
-                  : f
+                  : f)
             }
           />
           {errors[f] && (
             <span role="alert" className="text-red-700">
-              Check {f}
+              {tr("Check")} {tr(f)}
             </span>
           )}
         </label>
       ))}
       {book && step === 3 && (
         <select
-          aria-label="Consultation type"
+          aria-label={tr("Consultation type")}
           onChange={(e) => choose(e.target.value)}
           value={type}
         >
-          <option>In person</option>
-          <option>Video</option>
+          <option value="In person">{tr("In person")}</option>
+          <option value="Video">{tr("Video")}</option>
         </select>
       )}
       {!book && step === 2 && (
         <select
-          aria-label="Payment"
+          aria-label={tr("Payment")}
           value={payment}
           onChange={(e) => pay(e.target.value)}
         >
-          <option>{pickup ? "Pay at store" : "Cash on delivery"}</option>
-          <option>Demo online payment</option>
+          <option value={pickup ? "Pay at store" : "Cash on delivery"}>{tr(pickup ? "Pay at store" : "Cash on delivery")}</option>
+          <option value="Demo online payment">{tr("Demo online payment")}</option>
         </select>
       )}
       {last && (
@@ -184,7 +186,7 @@ export default function Flow({ book, id }: { book: boolean; id?: string }) {
           ) : (
             <>
               {pickup
-                ? "Store pickup"
+                ? tr("Store pickup")
                 : getValues("Address") +
                   ", " +
                   getValues("City") +
@@ -192,14 +194,14 @@ export default function Flow({ book, id }: { book: boolean; id?: string }) {
                   getValues("State") +
                   " " +
                   getValues("PIN")}{" "}
-              · {payment}
+              · {tr(payment)}
               <Cart review pickup={pickup} />
             </>
           )}
         </>
       )}
       <div className="row">
-        {step > 0 && <button onClick={() => next(step - 1)}>Back</button>}
+        {step > 0 && <button onClick={() => next(step - 1)}>{tr("Back")}</button>}
         {(!book || step > 0) && (
           <button
             className="btn"
@@ -210,7 +212,7 @@ export default function Flow({ book, id }: { book: boolean; id?: string }) {
                 next(step + 1);
             }}
           >
-            {last ? "Confirm demo" : "Continue"}
+            {tr(last ? "Confirm demo" : "Continue")}
           </button>
         )}
       </div>

@@ -1,4 +1,5 @@
 "use client";
+import { useTranslation } from "./language";
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -25,6 +26,7 @@ import { Rates } from "./rates";
 
 const booking = "/book-consultation";
 function Hero() {
+  const tr = useTranslation();
   return (
     <>
       <div className="hero">
@@ -34,28 +36,27 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
         >
           <h1>
-            Complete <strong>Medical</strong>
+            {tr("Complete")} <strong>{tr("Medical")}</strong>
             <br />
-            and <strong>Hospital Care</strong>
+            {tr("and")} <strong>{tr("Hospital Care")}</strong>
             <br />
-            Closer to You
+            {tr("Closer to You")}
           </h1>
           <p>
-            Book a clinic visit, explore hospital services and shop pharmacy
-            essentials in one place.
+            {tr("Book a clinic visit, explore hospital services and shop pharmacy essentials in one place.")}
           </p>
           <Link className="btn" href={booking}>
-            Book an Appointment
+            {tr("Book an Appointment")}
           </Link>
           <div className="facts">
             <Link href="/doctors">
-              <b>0{doctors.length}</b>Specialties
+              <b>0{doctors.length}</b>{tr("Specialties")}
             </Link>
             <Link href="/rate-list">
-              <b>{money(doctors[0].fee)}</b>Demo visit fee
+              <b>{money(doctors[0].fee)}</b>{tr("Demo visit fee")}
             </Link>
             <Link href="/store">
-              <b>{products.length}</b>Pharmacy items
+              <b>{products.length}</b>{tr("Pharmacy items")}
             </Link>
           </div>
         </motion.div>
@@ -77,7 +78,7 @@ function Hero() {
           <img
             src="/images/physician.webp"
             fetchPriority="high"
-            alt="Doctor wearing a white coat and stethoscope"
+            alt={tr("Doctor wearing a white coat and stethoscope")}
           />
         </div>
       </div>
@@ -85,21 +86,21 @@ function Hero() {
         <Link href="/doctors" className="profiles">
           <ArrowUpRight />
           <h3>
-            Meet our
-            <br /> doctors
+            {tr("Meet our")}
+            <br /> {tr("doctors")}
           </h3>
           <div className="avatars">
             {[0, 3, 2].map((i) => (
               <img key={i} src="/images/profile.svg" alt="" />
             ))}
           </div>
-          <small>Explore all {doctors.length} profiles</small>
+          <small>{tr("Explore all")} {doctors.length} {tr("profiles")}</small>
         </Link>
         <Link href="/store" className="quickShop">
-          <span>Pharmacy</span>
+          <span>{tr("Pharmacy")}</span>
           <h3>
-            Shop health
-            <br /> essentials
+            {tr("Shop health")}
+            <br /> {tr("essentials")}
           </h3>
           <div className="avatars">
             <Pill />
@@ -109,13 +110,13 @@ function Hero() {
         </Link>
         <Link href={wa("Consultation inquiry")} className="connect">
           <h3>
-            Connect with
-            <br /> our care team
+            {tr("Connect with")}
+            <br /> {tr("our care team")}
           </h3>
-          <span className="btn">WhatsApp Us</span>
+          <span className="btn">{tr("WhatsApp Us")}</span>
         </Link>
         <Link href="/clinic" className="consult">
-          <img src="/images/13.webp" alt="Explore clinic consultations" />
+          <img src="/images/13.webp" alt={tr("Explore clinic consultations")} />
           <ArrowUpRight />
         </Link>
       </div>
@@ -130,9 +131,9 @@ function Hero() {
             >
               <Icon />
               {
-                ["Clinic", "Hospital", "Pharmacy", "Rate List", "Appointments"][
+                tr(["Clinic", "Hospital", "Pharmacy", "Rate List", "Appointments"][
                   i
-                ]
+                ])
               }
             </Link>
           ),
@@ -152,6 +153,7 @@ function Section({
   children: React.ReactNode;
   href?: string;
 }) {
+  const tr = useTranslation();
   return (
     <motion.section
       className={className}
@@ -160,10 +162,10 @@ function Section({
       viewport={{ once: true }}
     >
       <div className="row justify-between">
-        <h2>{title}</h2>
+        <h2>{tr(title)}</h2>
         {href && (
           <Link href={href}>
-            View all {href === "/store" ? "products" : ""} →
+            {tr("View all")} {tr(href === "/store" ? "products" : "")} →
           </Link>
         )}
       </div>
@@ -172,6 +174,7 @@ function Section({
   );
 }
 function Services() {
+  const tr = useTranslation();
   return (
     <div className="bento">
       {[
@@ -200,22 +203,23 @@ function Services() {
             alt=""
             src={"/images/" + [13, 9, 10, 11, 15, 14][i] + ".webp"}
           />
-          <span>{title} ↗</span>
+          <span>{tr(title)} ↗</span>
         </Link>
       ))}
     </div>
   );
 }
 function Doctors() {
+  const tr = useTranslation();
   const [dept, filter] = useState("");
   return (
     <>
       <p>
-        Fictional profiles, qualifications and availability for demonstration.
+        {tr("Fictional profiles, qualifications and availability for demonstration.")}
       </p>
       <div className="departmentBar">
         <button aria-pressed={!dept} onClick={() => filter("")}>
-          All specialties
+          {tr("All specialties")}
         </button>
         {doctors.map((d) => (
           <button
@@ -223,7 +227,7 @@ function Doctors() {
             key={d.id}
             onClick={() => filter(d.dept)}
           >
-            {d.dept}
+            {tr(d.dept)}
           </button>
         ))}
       </div>
@@ -240,20 +244,20 @@ function Doctors() {
               />
               <h3>{d.name}</h3>
               <b>
-                {d.dept} <span className="visitFee">· {money(d.fee)}</span>
+                {tr(d.dept)} <span className="visitFee">· {money(d.fee)}</span>
               </b>
               <span>
-                {d.degree} · {d.years} years
-                <span className="experienceSuffix"> of experience</span>
+                {d.degree} · {d.years} {tr("years")}
+                <span className="experienceSuffix"> {tr("of experience")}</span>
               </span>
               <small>
-                Mon – Sat<span className="timeDivider"> · </span>
+                {tr("Mon – Sat")}<span className="timeDivider"> · </span>
                 <span className="timesLine">{d.slots.join(" / ")}</span>
               </small>
-              <Link href={"/doctors/" + d.id}>View profile →</Link>
+              <Link href={"/doctors/" + d.id}>{tr("View profile →")}</Link>
               <Link className="btn" href={booking + "?doctor=" + d.id}>
                 <span>
-                  Book<span className="experienceSuffix"> appointment</span>
+                  {tr("Book")}<span className="experienceSuffix"> {tr("appointment")}</span>
                   <span className="bookingFee"> · {money(d.fee)}</span>
                 </span>
               </Link>
@@ -264,6 +268,7 @@ function Doctors() {
   );
 }
 function FAQ() {
+  const tr = useTranslation();
   return (
     <>
       {[
@@ -283,7 +288,7 @@ function FAQ() {
           "Do I need a prescription?",
           "Items marked Rx require an inquiry and cannot be checked out.",
         ],
-        ["When are you open?", site.hours + " (sample hours)"],
+        ["When are you open?", tr(site.hours) + " " + tr("(sample hours)")],
         [
           "How can I pay?",
           "Choose demo online payment, cash on delivery or payment at pickup. No money is collected.",
@@ -294,16 +299,17 @@ function FAQ() {
         ],
       ].map(([q, a]) => (
         <details key={q}>
-          <summary>{q}</summary>
-          <p>{a}</p>
+          <summary>{tr(q)}</summary>
+          <p>{tr(a)}</p>
         </details>
       ))}
     </>
   );
 }
 function Benefits() {
+  const tr = useTranslation();
   return (
-    <Section className="reasons" title="Why choose us?">
+    <Section className="reasons" title={tr("Why choose us?")}>
       <div className="tiles">
         {[
           "Seven departments in one place",
@@ -332,7 +338,7 @@ function Benefits() {
               }
             >
               <Icon />
-              <span>{s}</span>
+              <span>{tr(s)}</span>
               <ArrowUpRight className="mobileExtra" aria-hidden="true" />
             </a>
           );
@@ -342,9 +348,10 @@ function Benefits() {
   );
 }
 function Steps() {
+  const tr = useTranslation();
   return (
     <>
-      <Section className="process" title="How it works">
+      <Section className="process" title={tr("How it works")}>
         <div className="tiles">
           {[
             "Choose your service",
@@ -354,14 +361,14 @@ function Steps() {
             <div className="banner" key={s}>
               <span>0{i + 1}</span>
               <div>
-                <h3>{s}</h3>
+                <h3>{tr(s)}</h3>
                 <p className="mobileExtra">
                   {
-                    [
+                    tr([
                       "Compare departments, doctors and fees.",
                       "Pick a time or add essentials to your cart.",
                       "Check opening hours or ask a question on WhatsApp.",
-                    ][i]
+                    ][i])
                   }
                 </p>
               </div>
@@ -371,36 +378,37 @@ function Steps() {
       </Section>
       <div className="mobileExtra processActions">
         <Link className="btn" href={booking}>
-          Book a visit
+          {tr("Book a visit")}
         </Link>
         <Link className="btn outlineBtn" href="/store">
-          Shop pharmacy
+          {tr("Shop pharmacy")}
         </Link>
       </div>
     </>
   );
 }
 function Stories() {
+  const tr = useTranslation();
   const [review, set] = useState(0);
   return (
-    <Section title="Patient stories">
+    <Section title={tr("Patient stories")}>
       <div className="banner stack">
         <MessageCircle />
-        <small>Fictional demo review · {review + 1}/3</small>
+        <small>{tr("Fictional demo review ·")} {review + 1}/3</small>
         <motion.h3 key={review} initial={{ x: 10 }} animate={{ x: 0 }}>
           {
-            [
+            tr([
               "“I could compare fees before choosing a doctor.” — Tara",
               "“Finding the pickup option was easy.” — Jay",
               "“I found the clinic hours and available slots together.” — Asha",
-            ][review]
+            ][review])
           }
         </motion.h3>
         <div className="row">
-          <button aria-label="Previous" onClick={() => set((review + 2) % 3)}>
+          <button aria-label={tr("Previous")} onClick={() => set((review + 2) % 3)}>
             ←
           </button>
-          <button aria-label="Next" onClick={() => set((review + 1) % 3)}>
+          <button aria-label={tr("Next")} onClick={() => set((review + 1) % 3)}>
             →
           </button>
         </div>
@@ -409,24 +417,25 @@ function Stories() {
   );
 }
 function Home() {
+  const tr = useTranslation();
   return (
     <>
       <Hero />
       <div className="wrap">
-        <Section title="Shop by category" href="/store">
+        <Section title={tr("Shop by category")} href="/store">
           <div className="categories">
             {categories.map((c, i) => (
               <Link key={c} href={"/store?category=" + encodeURIComponent(c)}>
                 <img alt="" loading="lazy" src={pic(products[i])} />
-                {c}
+                {tr(c)}
               </Link>
             ))}
           </div>
         </Section>
-        <Section title="Featured products" href="/store">
+        <Section title={tr("Featured products")} href="/store">
           <Grid items={products.slice(0, 8)} />
         </Section>
-        <Section title="Frequently asked questions">
+        <Section title={tr("Frequently asked questions")}>
           <FAQ />
         </Section>
         <Contact />
@@ -456,6 +465,7 @@ export default function Content({
   path: string[];
   title: string;
 }) {
+  const tr = useTranslation();
   if (!page) return <Home />;
   if (page === "contact")
     return (
@@ -475,7 +485,7 @@ export default function Content({
         <ServiceIntro hospital={page === "hospital"} />
         <div id="explore" className="careSection">
           <h2>
-            {page === "clinic" ? "Clinic specialists" : "Hospital facilities"}
+            {tr(page === "clinic" ? "Clinic specialists" : "Hospital facilities")}
           </h2>
           {page === "clinic" ? (
             <div className="clinicDoctors">
@@ -484,8 +494,7 @@ export default function Content({
           ) : (
             <>
               <p>
-                Explore sample facilities. This demo provides no emergency
-                services.
+                {tr("Explore sample facilities. This demo provides no emergency services.")}
               </p>
               <Facilities />
             </>
@@ -493,9 +502,9 @@ export default function Content({
         </div>
         <div id="fees" className="careSection">
           <h2>
-            {page === "clinic"
+            {tr(page === "clinic"
               ? "Care and consultation rates"
-              : "Hospital charges"}
+              : "Hospital charges")}
           </h2>
           <Rates preview hospital={page === "hospital"} />
         </div>
@@ -518,8 +527,8 @@ export default function Content({
       {!["store", "book-consultation", "checkout"].includes(page) && (
         <div className="pageTitle">
           <div>
-            <Link href="/">Home</Link> / {title}
-            <h1>{title}</h1>
+            <Link href="/">{tr("Home")}</Link> / {tr(title)}
+            <h1>{tr(title)}</h1>
           </div>
           <img
             alt=""
@@ -561,9 +570,7 @@ export default function Content({
       ) : page === "about" ? (
         <>
           <p>
-            This is a fictional Bengaluru healthcare centre bringing
-            outpatient consultations, hospital facilities and pharmacy shopping
-            together.
+            {tr("This is a fictional Bengaluru healthcare centre bringing outpatient consultations, hospital facilities and pharmacy shopping together.")}
           </p>
           <Services />
           <Benefits />
@@ -572,16 +579,11 @@ export default function Content({
         </>
       ) : page === "privacy-policy" ? (
         <p>
-          The cart, saved items and anonymous booking references stay in browser
-          storage until you clear site data. Use fictional details only.
-          WhatsApp links open an external service with inquiry text, which can
-          include selected products. Review before sending.
+          {tr("The cart, saved items and anonymous booking references stay in browser storage until you clear site data. Use fictional details only. WhatsApp links open an external service with inquiry text, which can include selected products. Review before sending.")}
         </p>
       ) : (
         <p>
-          For demonstration only. All prices, photos, availability and profiles
-          are illustrative. No orders, payments or appointments are fulfilled.
-          Nothing here constitutes medical advice.
+          {tr("For demonstration only. All prices, photos, availability and profiles are illustrative. No orders, payments or appointments are fulfilled. Nothing here constitutes medical advice.")}
         </p>
       )}
     </div>

@@ -1,3 +1,4 @@
+import { useLanguage, useTranslation } from "./language";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -19,20 +20,21 @@ import { useCart, totals } from "@/store/cart-store";
 import { Dialog } from "./ui/dialog";
 export const pic = (p: Product) => "/images/p" + p.img + ".webp";
 function Buy({ p }: { p: Product }) {
+  const tr = useTranslation();
   const { cart, change } = useCart(),
     n = cart[p.id] || 0;
   return p.rx ? (
     <a className="btn" href={wa(p.name + " prescription inquiry")}>
-      Rx · Inquire
+      {tr("Rx · Inquire")}
     </a>
   ) : n ? (
     <div className="row qty">
-      <button aria-label="Decrease" onClick={() => change(p, -1)}>
+      <button aria-label={tr("Decrease")} onClick={() => change(p, -1)}>
         −
       </button>
       {n}
       <button
-        aria-label="Increase"
+        aria-label={tr("Increase")}
         disabled={n >= p.stock}
         onClick={() => change(p, 1)}
       >
@@ -41,22 +43,23 @@ function Buy({ p }: { p: Product }) {
     </div>
   ) : (
     <button className="btn" disabled={!p.stock} onClick={() => change(p, 1)}>
-      Add to cart
+      {tr("Add to cart")}
     </button>
   );
 }
 function Price({ p }: { p: Product }) {
+  const tr = useTranslation();
   return (
     <>
       <small>
-        {p.brand} · {p.size}
+        {p.brand} · {tr(p.size)}
       </small>
       <strong>
-        {money(p.price)} <del>MRP {money(p.mrp)}</del>{" "}
-        <em>{p.discount}% off</em>
+        {money(p.price)} <del>{tr("MRP")} {money(p.mrp)}</del>{" "}
+        <em>{p.discount}{tr("% off")}</em>
       </strong>
       <small>
-        {p.rx ? "Prescription required" : p.stock ? "In stock" : "Sold out"}
+        {tr(p.rx ? "Prescription required" : p.stock ? "In stock" : "Sold out")}
       </small>
     </>
   );
@@ -68,6 +71,7 @@ export function Grid({
   items: Product[];
   list?: boolean;
 }) {
+  const tr = useTranslation();
   const { likes, toggle } = useCart(),
     [quick, set] = useState<Product>();
   return (
@@ -76,7 +80,7 @@ export function Grid({
         <article className="card stack relative" key={p.id}>
           <button
             className="absolute top-3 right-3"
-            aria-label="Wishlist"
+            aria-label={tr("Wishlist")}
             aria-pressed={likes.includes(p.id)}
             onClick={() => toggle(p.id)}
           >
@@ -84,36 +88,37 @@ export function Grid({
           </button>
           <button
             className="absolute top-3 left-3"
-            aria-label="Quick view"
+            aria-label={tr("Quick view")}
             onClick={() => set(p)}
           >
             <Eye />
           </button>
           <Link href={"/store/" + p.slug}>
-            <img loading="lazy" src={pic(p)} alt={p.name} />
-            <b>{p.name}</b>
+            <img loading="lazy" src={pic(p)} alt={tr(p.name)} />
+            <b>{tr(p.name)}</b>
           </Link>
           <Price p={p} />
           <Buy p={p} />
         </article>
       ))}
       {quick && (
-        <Dialog title={quick.name} center close={() => set(undefined)}>
+        <Dialog title={tr(quick.name)} center close={() => set(undefined)}>
           <img
             className="h-44 object-contain"
             src={pic(quick)}
-            alt={quick.name}
+            alt={tr(quick.name)}
           />
           <Price p={quick} />
-          {quick.description}
+          {<Description product={quick} />}
           <Buy p={quick} />
-          <Link href={"/store/" + quick.slug}>Full details →</Link>
+          <Link href={"/store/" + quick.slug}>{tr("Full details →")}</Link>
         </Dialog>
       )}
     </div>
   );
 }
 export function Detail({ p }: { p: Product }) {
+  const tr = useTranslation();
   const router = useRouter(),
     { change, cart } = useCart(),
     [zoom, set] = useState(1);
@@ -122,14 +127,14 @@ export function Detail({ p }: { p: Product }) {
       <div className="split">
         <div>
           <button
-            aria-label="Toggle zoom"
+            aria-label={tr("Toggle zoom")}
             className="gallery"
             onClick={() => set(zoom === 1 ? 1.6 : 1)}
           >
             <img
               style={{ transform: "scale(" + zoom + ")" }}
               src={pic(p)}
-              alt={p.name}
+              alt={tr(p.name)}
             />
           </button>
           <div className="row">
@@ -141,24 +146,24 @@ export function Detail({ p }: { p: Product }) {
                   src={pic(p)}
                   alt=""
                 />
-                {n === 1 ? "Full pack" : "Label detail"}
+                {tr(n === 1 ? "Full pack" : "Label detail")}
               </button>
             ))}
           </div>
         </div>
         <div className="stack">
-          <h1>{p.name}</h1>
+          <h1>{tr(p.name)}</h1>
           <Price p={p} />
-          <p>{p.description}</p>Manufacturer · {p.manufacturer}
+          <p>{<Description product={p} />}</p>{tr("Manufacturer ·")} {p.manufacturer}
           <br />
-          Storage · {p.storage}
+          {tr("Storage ·")} {tr(p.storage)}
           <small>
-            Demo packaging only.{" "}
-            {p.rx
+            {tr("Demo packaging only.")}{" "}
+            {tr(p.rx
               ? "Prescription required. Inquiry only."
-              : "No prescription flag."}
+              : "No prescription flag.")}
           </small>
-          <a href={wa("Availability of " + p.name)}>WhatsApp inquiry ↗</a>
+          <a href={wa("Availability of " + p.name)}>{tr("WhatsApp inquiry ↗")}</a>
           <div className="row purchase">
             <Buy p={p} />
             {!p.rx && !!p.stock && (
@@ -169,19 +174,19 @@ export function Detail({ p }: { p: Product }) {
                   router.push("/checkout");
                 }}
               >
-                Buy now
+                {tr("Buy now")}
               </button>
             )}
           </div>
         </div>
       </div>
-      <h2>Related products</h2>
+      <h2>{tr("Related products")}</h2>
       <Grid
         items={products.filter(
           (x) => x.category === p.category && x.id !== p.id,
         )}
       />
-      <h2>Frequently bought together</h2>
+      <h2>{tr("Frequently bought together")}</h2>
       <Grid
         items={products
           .filter((x) => x.category !== p.category && !x.rx)
@@ -191,6 +196,7 @@ export function Detail({ p }: { p: Product }) {
   );
 }
 export function Shop({ category }: { category: string }) {
+  const tr = useTranslation();
   const [cat, C] = useState(category),
     [brand, B] = useState(""),
     [q, Q] = useState(""),
@@ -205,7 +211,7 @@ export function Shop({ category }: { category: string }) {
     [fav, H] = useState(false),
     { likes } = useCart();
   const matches = products.filter((p) =>
-    (p.name + " " + p.brand + " " + p.category)
+    (p.name + " " + p.brand + " " + p.category+" "+tr(p.name)+" "+tr(p.category))
       .toLowerCase()
       .includes(q.trim().toLowerCase()),
   );
@@ -270,20 +276,20 @@ export function Shop({ category }: { category: string }) {
         ["Required", "Not required"],
       ].map((xs, i) => (
         <label key={i}>
-          {["Category", "Brand", "Prescription"][i]}
+          {tr(["Category", "Brand", "Prescription"][i])}
           <select
             value={[cat, brand, rx][i]}
             onChange={(e) => [C, B, R][i](e.target.value)}
           >
-            <option value="">All</option>
+            <option value="">{tr("All")}</option>
             {xs.map((x) => (
-              <option key={x}>{x}</option>
+              <option key={x} value={x}>{tr(x)}</option>
             ))}
           </select>
         </label>
       ))}
       <label>
-        Up to {money(price)}
+        {tr("Up to")} {money(price)}
         <input
           type="range"
           max="4500"
@@ -292,7 +298,7 @@ export function Shop({ category }: { category: string }) {
         />
       </label>
       <label>
-        Minimum discount {discount}%
+        {tr("Minimum discount")} {discount}%
         <input
           type="range"
           max="25"
@@ -302,46 +308,45 @@ export function Shop({ category }: { category: string }) {
         />
       </label>
       <label>
-        <input type="checkbox" checked={stock} onChange={() => S(!stock)} /> In
-        stock
+        <input type="checkbox" checked={stock} onChange={() => S(!stock)} /> {tr("In stock")}
       </label>
-      <button onClick={reset}>Reset filters</button>
+      <button onClick={reset}>{tr("Reset filters")}</button>
     </div>
   );
   return (
     <>
       <div className="marketBar">
-        <b>Pharmacy</b>
+        <b>{tr("Pharmacy")}</b>
         <span>
-          <MapPin size={18} /> Bengaluru
+          <MapPin size={18} /> {tr("Bengaluru")}
         </span>
         <div className="marketSearch">
           <select
-            aria-label="Shop by category"
+            aria-label={tr("Shop by category")}
             value={cat}
             onChange={(e) => C(e.target.value)}
           >
-            <option value="">All categories</option>
+            <option value="">{tr("All categories")}</option>
             {categories.map((c) => (
-              <option key={c}>{c}</option>
+              <option key={c} value={c}>{tr(c)}</option>
             ))}
           </select>
           <input
             type="search"
             list="suggest"
-            placeholder="Search pharmacy"
+            placeholder={tr("Search pharmacy")}
             value={q}
             onChange={(e) => Q(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") reveal();
             }}
           />
-          <button aria-label="Show results" onClick={reveal}>
+          <button aria-label={tr("Show results")} onClick={reveal}>
             <Search size={20} />
           </button>
         </div>
         <button
-          aria-label="Saved products"
+          aria-label={tr("Saved products")}
           aria-pressed={fav}
           onClick={() => {
             H(!fav);
@@ -353,18 +358,18 @@ export function Shop({ category }: { category: string }) {
       </div>
       <datalist id="suggest">
         {matches.slice(0, 6).map((p) => (
-          <option key={p.id}>{p.name}</option>
+          <option key={p.id} value={p.name}>{tr(p.name)}</option>
         ))}
       </datalist>
       <div className="marketNav">
-        <button onClick={() => selectCategory("")}>All products</button>
+        <button onClick={() => selectCategory("")}>{tr("All products")}</button>
         <button
           onClick={() => {
             reset();
             P(499);
           }}
         >
-          Under ₹500
+          {tr("Under ₹500")}
         </button>
         <button
           onClick={() => {
@@ -372,7 +377,7 @@ export function Shop({ category }: { category: string }) {
             T("New arrivals");
           }}
         >
-          New arrivals
+          {tr("New arrivals")}
         </button>
         <button
           onClick={() => {
@@ -380,11 +385,11 @@ export function Shop({ category }: { category: string }) {
             D(20);
           }}
         >
-          20% off or more
+          {tr("20% off or more")}
         </button>
         {[2, 1, 4, 3, 5].map((i) => (
           <button key={i} onClick={() => selectCategory(categories[i])}>
-            {categories[i]}
+            {tr(categories[i])}
           </button>
         ))}
       </div>
@@ -393,22 +398,21 @@ export function Shop({ category }: { category: string }) {
           <div className="marketHero">
             <div>
               <h1>
-                Healthcare made
+                {tr("Healthcare made")}
                 <br />
-                simple, from
+                {tr("simple, from")}
                 <br />
-                home.
+                {tr("home.")}
               </h1>
               <p>
-                Shop everyday essentials, supplements and devices. Free demo
-                delivery from ₹500.
+                {tr("Shop everyday essentials, supplements and devices. Free demo delivery from ₹500.")}
               </p>
               <button onClick={reveal}>
-                Shop all <ArrowRight size={18} />
+                {tr("Shop all")} <ArrowRight size={18} />
               </button>
             </div>
             <img
-              alt="Pharmacist holding two medicine packs"
+              alt={tr("Pharmacist holding two medicine packs")}
               src="/images/pharmacist.webp"
               fetchPriority="high"
             />
@@ -420,7 +424,7 @@ export function Shop({ category }: { category: string }) {
                   <img src={pic(products[i])} alt="" />
                 </span>
                 {
-                  [
+                  tr([
                     "Medicines",
                     "Vitamins",
                     "Personal care",
@@ -431,7 +435,7 @@ export function Shop({ category }: { category: string }) {
                     "Skin & hair",
                     "Wellness",
                     "Hygiene",
-                  ][i]
+                  ][i])
                 }
               </button>
             ))}
@@ -441,24 +445,24 @@ export function Shop({ category }: { category: string }) {
       <div id="catalog" className="stack">
         <div className="catalogTools">
           <h2>
-            {browsing
+            {tr(browsing
               ? "Featured this month"
               : fav
                 ? "Saved products"
-                : cat || "Search results"}
+                : cat || "Search results")}
           </h2>
           <div className="row flex-wrap">
             <button
               className="chip"
-              aria-label="Filters"
+              aria-label={tr("Filters")}
               onClick={() => F(true)}
             >
-              <SlidersHorizontal size={16} /> Filters
+              <SlidersHorizontal size={16} /> {tr("Filters")}
             </button>
-            {items.length} products
+            {items.length} {tr("products")}
             <select
               value={sort}
-              aria-label="Sort"
+              aria-label={tr("Sort")}
               style={{ width: "auto" }}
               onChange={(e) => T(e.target.value)}
             >
@@ -469,27 +473,27 @@ export function Shop({ category }: { category: string }) {
                 "Highest discount",
                 "New arrivals",
               ].map((s) => (
-                <option key={s}>{s}</option>
+                <option key={s} value={s}>{tr(s)}</option>
               ))}
             </select>
-            <button aria-label="Change layout" onClick={() => L(!list)}>
+            <button aria-label={tr("Change layout")} onClick={() => L(!list)}>
               {list ? <LayoutGrid /> : <List />}
             </button>
           </div>
         </div>
         {!browsing && (
           <button className="self-start" onClick={reset}>
-            Clear filters ×
+            {tr("Clear filters ×")}
           </button>
         )}
         {items.length ? (
           <Grid items={items.slice(0, limit)} list={list} />
         ) : (
-          <button onClick={reset}>No results · Clear filters</button>
+          <button onClick={reset}>{tr("No results · Clear filters")}</button>
         )}
         {items.length > limit && (
           <button className="btn" onClick={() => N(limit + 12)}>
-            Load more
+            {tr("Load more")}
           </button>
         )}
       </div>
@@ -505,7 +509,7 @@ export function Shop({ category }: { category: string }) {
                 key={label}
                 href={[wa("Pharmacy inquiry"), "/doctors", "/rate-list"][i]}
               >
-                <h3>{label}</h3>
+                <h3>{tr(label)}</h3>
                 <img
                   src={
                     [
@@ -516,12 +520,12 @@ export function Shop({ category }: { category: string }) {
                   }
                   alt=""
                 />
-                <span>Explore ↗</span>
+                <span>{tr("Explore ↗")}</span>
               </Link>
             ))}
           </div>
           <div className="brandRow">
-            <h2>Shop by brand</h2>
+            <h2>{tr("Shop by brand")}</h2>
             {products.slice(0, 8).map((p) => (
               <button
                 key={p.brand}
@@ -535,22 +539,22 @@ export function Shop({ category }: { category: string }) {
             ))}
           </div>
           <div className="split spotlight">
-            <img src={pic(products[1])} alt="Vitamin C" />
+            <img src={pic(products[1])} alt={tr("Vitamin C")} />
             <div className="stack">
-              <small>Product spotlight</small>
-              <h2>{products[1].name}</h2>
+              <small>{tr("Product spotlight")}</small>
+              <h2>{tr(products[1].name)}</h2>
               <Price p={products[1]} />
-              <p>{products[1].description}</p>
+              <p>{<Description product={products[1]} />}</p>
               <Buy p={products[1]} />
             </div>
           </div>
         </>
       )}
       {drawer && (
-        <Dialog title="Filters" close={() => F(false)}>
+        <Dialog title={tr("Filters")} close={() => F(false)}>
           {filters}
           <button className="btn" onClick={() => F(false)}>
-            Show {items.length} products
+            {tr("Show")} {items.length} {tr("products")}
           </button>
         </Dialog>
       )}
@@ -568,14 +572,15 @@ export function Cart({
   review?: boolean;
   pickup?: boolean;
 }) {
+  const tr = useTranslation();
   const { cart, change, clear } = useCart(),
     { items, sub, discount, total, delivery, summary } = totals(cart, pickup);
   return !items.length ? (
     <div className="stack items-center">
       <ShoppingBag size={64} />
-      Your cart is empty
+      {tr("Your cart is empty")}
       <Link className="btn" onClick={close} href="/store">
-        Explore pharmacy
+        {tr("Explore pharmacy")}
       </Link>
     </div>
   ) : (
@@ -586,12 +591,12 @@ export function Cart({
           key={p.id}
         >
           <img width="45" src={pic(p)} alt="" />
-          {p.name} × {cart[p.id]} <b>{money(p.price * cart[p.id])}</b>
+          {tr(p.name)} × {cart[p.id]} <b>{money(p.price * cart[p.id])}</b>
           {!review && (
             <>
               <Buy p={p} />
               <button
-                aria-label="Remove"
+                aria-label={tr("Remove")}
                 onClick={() => change(p, -cart[p.id])}
               >
                 <Trash2 />
@@ -601,29 +606,36 @@ export function Cart({
         </div>
       ))}
       <p>
-        Subtotal {money(sub)} · Discount −{money(discount)} · Delivery{" "}
+        {tr("Subtotal")} {money(sub)} {tr("· Discount −")}{money(discount)} {tr("· Delivery")}{" "}
         {money(delivery)}
       </p>
-      <strong>Total {money(total)}</strong>
+      <strong>{tr("Total")} {money(total)}</strong>
       {!review && (
         <>
           <Link className="btn" href="/checkout" onClick={close}>
-            Proceed to checkout
+            {tr("Proceed to checkout")}
           </Link>
           {drawer && (
             <Link href="/cart" onClick={close}>
-              View cart
+              {tr("View cart")}
             </Link>
           )}
           <Link onClick={close} href="/store">
-            Continue shopping
+            {tr("Continue shopping")}
           </Link>
-          <button onClick={clear}>Clear cart</button>
+          <button onClick={clear}>{tr("Clear cart")}</button>
         </>
       )}
       <a href={wa("Order: " + summary + " · " + money(total))}>
-        Inquire on WhatsApp ↗
+        {tr("Inquire on WhatsApp ↗")}
       </a>
     </div>
   );
+}
+
+function Description({ product }: { product: Product }) {
+  const tr = useTranslation();
+  const { language } = useLanguage();
+  if (language === "en") return product.description;
+  return <>{product.brand} {tr(product.name)} · {tr(product.category)} · {tr("Sealed packs")} {tr(product.size)}</>;
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from "./language";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -32,14 +33,15 @@ export function Contact({
   standalone?: boolean;
   initial?: string;
 }) {
+  const tr = useTranslation();
   const [topic, choose] = useState(initial);
   const Heading = standalone ? "h1" : "h2";
   return (
     <div className="contactPanel" id="contact">
       <div className="contactBody">
-        <Heading>Get in touch</Heading>
+        <Heading>{tr("Get in touch")}</Heading>
         <p>
-          Choose a topic to start a WhatsApp inquiry, or book a visit directly.
+          {tr("Choose a topic to start a WhatsApp inquiry, or book a visit directly.")}
         </p>
         <div className="contactInfo">
           {[MapPin, Clock3, Phone, Mail].map((Icon, i) => (
@@ -47,9 +49,9 @@ export function Contact({
               <Icon />
               <div>
                 <small>
-                  {["Location", "Opening hours", "Demo phone", "Demo email"][i]}
+                  {tr(["Location", "Opening hours", "Demo phone", "Demo email"][i])}
                 </small>
-                {[site.address, site.hours, site.phone, site.email][i]}
+                {tr([site.address, site.hours, site.phone, site.email][i])}
               </div>
             </div>
           ))}
@@ -57,30 +59,31 @@ export function Contact({
       </div>
       <div className="contactChoices">
         <label>
-          What can we help with?
+          {tr("What can we help with?")}
           <select value={topic} onChange={(e) => choose(e.target.value)}>
             {topics.map((t) => (
-              <option key={t}>{t}</option>
+              <option key={t} value={t}>{tr(t)}</option>
             ))}
           </select>
         </label>
         <div className="contactActions">
           <a className="btn" href={wa(topic)}>
             <MessageCircle />
-            Chat on WhatsApp
+            {tr("Chat on WhatsApp")}
           </a>
           <Link href="/book-consultation" className="btn outlineBtn">
             <CalendarDays />
-            Book a consultation
+            {tr("Book a consultation")}
           </Link>
         </div>
-        <small>Demo contacts only · No emergency services</small>
+        <small>{tr("Demo contacts only · No emergency services")}</small>
       </div>
     </div>
   );
 }
 
 export function ServiceIntro({ hospital }: { hospital: boolean }) {
+  const tr = useTranslation();
   const Icon = hospital ? Hospital : Stethoscope;
   return (
     <div className="careIntro">
@@ -92,31 +95,31 @@ export function ServiceIntro({ hospital }: { hospital: boolean }) {
         />
         <span className="careTag">
           <Icon size={17} />
-          {hospital ? "Hospital" : "Clinic"}
+          {tr(hospital ? "Hospital" : "Clinic")}
         </span>
         <div>
           <h1>
             {hospital ? (
               <>
-                Plan your
+                {tr("Plan your")}
                 <br />
-                hospital visit
+                {tr("hospital visit")}
               </>
             ) : (
               <>
-                Find the right
+                {tr("Find the right")}
                 <br />
-                specialist
+                {tr("specialist")}
               </>
             )}
           </h1>
           <p>
-            {hospital
+            {tr(hospital
               ? "Explore the wards, see sample charges and check visiting hours."
-              : "Compare seven specialties, visit fees and available appointment times."}
+              : "Compare seven specialties, visit fees and available appointment times.")}
           </p>
           <a className="careButton" href="#explore">
-            {hospital ? "Explore facilities" : "Browse specialists"}
+            {tr(hospital ? "Explore facilities" : "Browse specialists")}
             <ArrowRight size={17} />
           </a>
         </div>
@@ -124,9 +127,9 @@ export function ServiceIntro({ hospital }: { hospital: boolean }) {
       <div className="careFeature">
         <img alt="" src={hospital ? "/images/ward.webp" : "/images/14.webp"} />
         <div>
-          <h2>{hospital ? "Patient rooms" : "Meet the team"}</h2>
+          <h2>{tr(hospital ? "Patient rooms" : "Meet the team")}</h2>
           <Link className="careButton" href={hospital ? "#fees" : "/doctors"}>
-            {hospital ? "Room rates" : "All doctors"}
+            {tr(hospital ? "Room rates" : "All doctors")}
             <ArrowUpRight size={16} />
           </Link>
         </div>
@@ -134,16 +137,16 @@ export function ServiceIntro({ hospital }: { hospital: boolean }) {
       <a className="careTile" href="#fees">
         <ClipboardList />
         <div>
-          <small>Demo rates</small>
-          <h3>{hospital ? "Ward stay" : "Consultations"}</h3>
+          <small>{tr("Demo rates")}</small>
+          <h3>{tr(hospital ? "Ward stay" : "Consultations")}</h3>
           <strong>
             {hospital
-              ? money(rates[8].price) + " / night"
-              : "From " + money(rates[0].price)}
+              ? money(rates[8].price) + " " + tr("/ night")
+              : tr("From") + " " + money(rates[0].price)}
           </strong>
         </div>
         <span>
-          Compare fees <ArrowRight />
+          {tr("Compare fees")} <ArrowRight />
         </span>
       </a>
       <a
@@ -152,12 +155,12 @@ export function ServiceIntro({ hospital }: { hospital: boolean }) {
       >
         {hospital ? <Clock3 /> : <CalendarDays />}
         <div>
-          <small>{hospital ? "Visitor enquiries" : "Appointments"}</small>
-          <h3>{hospital ? "Visiting hours" : "Book a visit"}</h3>
-          <strong>{hospital ? site.hours : "In person or video"}</strong>
+          <small>{tr(hospital ? "Visitor enquiries" : "Appointments")}</small>
+          <h3>{tr(hospital ? "Visiting hours" : "Book a visit")}</h3>
+          <strong>{tr(hospital ? site.hours : "In person or video")}</strong>
         </div>
         <span>
-          {hospital ? "Get in touch" : "Choose a time"} <ArrowRight />
+          {tr(hospital ? "Get in touch" : "Choose a time")} <ArrowRight />
         </span>
       </a>
     </div>
@@ -202,6 +205,7 @@ const facilities = [
   ],
 ] as const;
 export function Facilities() {
+  const tr = useTranslation();
   const [active, show] = useState<number>();
   const selected = active === undefined ? null : facilities[active];
   return (
@@ -211,30 +215,30 @@ export function Facilities() {
           <button key={name} onClick={() => show(i)}>
             <img loading="lazy" src={"/images/" + image + ".webp"} alt="" />
             <span>
-              <b>{name}</b>
-              <small>{subtitle}</small>
+              <b>{tr(name)}</b>
+              <small>{tr(subtitle)}</small>
             </span>
             <Plus />
           </button>
         ))}
       </div>
       {selected && (
-        <Dialog title={selected[0]} center close={() => show(undefined)}>
+        <Dialog title={tr(selected[0])} center close={() => show(undefined)}>
           <img
             className="rounded-2xl object-cover h-48"
             src={"/images/" + selected[1] + ".webp"}
             alt=""
           />
-          <p>{selected[3]}</p>
+          <p>{tr(selected[3])}</p>
           {active !== 3 && (
             <>
               <Link
                 className="btn"
                 href={active === 1 ? "/book-consultation" : "/rate-list"}
               >
-                {active === 1 ? "Book a consultation" : "View rate list"}
+                {tr(active === 1 ? "Book a consultation" : "View rate list")}
               </Link>
-              <a href={wa(selected[0])}>Ask on WhatsApp ↗</a>
+              <a href={wa(selected[0])}>{tr("Ask on WhatsApp ↗")}</a>
             </>
           )}
         </Dialog>
